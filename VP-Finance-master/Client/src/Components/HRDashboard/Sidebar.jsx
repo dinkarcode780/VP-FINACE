@@ -1,5 +1,5 @@
 // components/HRDashboard/Sidebar.jsx
-import React from "react";
+import React, { useState } from "react";
 import {
   FaSignOutAlt,
   FaHome,
@@ -8,14 +8,15 @@ import {
   FaUsers,
   FaChartBar,
   FaHandshake,
+  FaChevronDown,
+  FaChevronUp,
 } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const location = useLocation();
   const navigate = useNavigate();
-
-  // Get user data from localStorage
+  const [recruitmentOpen, setRecruitmentOpen] = useState(false);
 
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: <FaHome /> },
@@ -25,9 +26,18 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
       icon: <FaFileAlt />,
     },
     {
-      name: "Recruitment Pipeline",
-      href: "/dashboard/recruitment",
+      name: "Employee Recruitment",
       icon: <FaSync />,
+      subItems: [
+        { name: "Internship Data", href: "/dashboard/internship-data" },
+        { name: "Employee Training", href: "/dashboard/employee-training" },
+        { name: "HR Rules & Regulations", href: "/dashboard/rules-regulations" },
+        { name: "Vacancy Notice", href: "/dashboard/vacancy-notice" },
+        { name: "Shortlisted Resumes", href: "/dashboard/resume-shortlist" },
+        { name: "Interview Process", href: "/dashboard/interview-process" },
+        { name: "Joining Data", href: "/dashboard/joining-data" },
+        { name: "Job Profile & Target", href: "/dashboard/job-profile-target" },
+      ],
     },
     {
       name: "Business Associates",
@@ -81,18 +91,51 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-grow-1 px-3 py-3 overflow-auto">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={`hr-nav-link ${isActive(item.href) ? "active" : ""}`}
-              onClick={() => setSidebarOpen(false)}
-            >
-              <span className="me-3 fs-5">{item.icon}</span>
-              {item.name}
-            </Link>
-          ))}
+        <nav className="flex-1 px-3 py-3 overflow-auto">
+          {navigation.map((item) =>
+            item.subItems ? (
+              <div key={item.name}>
+                <button
+                  className={`hr-nav-link w-100 text-start d-flex align-items-center justify-content-between ${
+                    recruitmentOpen ? "active" : ""
+                  }`}
+                  onClick={() => setRecruitmentOpen(!recruitmentOpen)}
+                >
+                  <div>
+                    <span className="me-3 fs-5">{item.icon}</span>
+                    {item.name}
+                  </div>
+                  {recruitmentOpen ? <FaChevronUp /> : <FaChevronDown />}
+                </button>
+                {recruitmentOpen && (
+                  <div className="ps-4 mt-2">
+                    {item.subItems.map((sub) => (
+                      <Link
+                        key={sub.name}
+                        to={sub.href}
+                        className={`hr-nav-link small d-block py-1 ${
+                          isActive(sub.href) ? "active" : ""
+                        }`}
+                        onClick={() => setSidebarOpen(false)}
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className={`hr-nav-link ${isActive(item.href) ? "active" : ""}`}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <span className="me-3 fs-5">{item.icon}</span>
+                {item.name}
+              </Link>
+            )
+          )}
         </nav>
 
         {/* Logout Button */}
