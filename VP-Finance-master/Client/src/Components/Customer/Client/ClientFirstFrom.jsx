@@ -1,10 +1,11 @@
-
-
-
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Form, Row, Col, Button } from "react-bootstrap";
-import { createClient, updateClientPersonalDetails, getClientById } from "../../../redux/feature/ClientRedux/ClientThunx";
+import {
+  createClient,
+  updateClientPersonalDetails,
+  getClientById,
+} from "../../../redux/feature/ClientRedux/ClientThunx";
 import { fetchDetails } from "../../../redux/feature/LeadSource/LeadThunx";
 import { getAllOccupationTypes } from "../../../redux/feature/OccupationType/OccupationThunx";
 import { getAllOccupations } from "../../../redux/feature/LeadOccupation/OccupationThunx";
@@ -27,24 +28,21 @@ const ClientFirstFrom = () => {
   const [clientData, setClientData] = useState(null);
   const [familyDetail, setFamilyDetail] = useState(null);
 
-  
+  // proposed
 
+  const { tabs } = useParams();
 
-// proposed
+  // useEffect(()=>{
+  //   if (tabs == "proposed") {
+  //     setActiveTab("proposed")
+  //   }
+  // },[])
 
-const { tabs } = useParams();
-
-// useEffect(()=>{
-//   if (tabs == "proposed") {
-//     setActiveTab("proposed")
-//   }
-// },[])
-
-useEffect(() => {
-  if (tabs === "proposed") {
-    setActiveTab("proposed");
-  }
-}, [tabs]); // tabs pe dependency daalo
+  useEffect(() => {
+    if (tabs === "proposed") {
+      setActiveTab("proposed");
+    }
+  }, [tabs]); // tabs pe dependency daalo
 
   useEffect(() => {
     dispatch(getAllOccupationTypes());
@@ -70,20 +68,26 @@ useEffect(() => {
     // setActiveTab("family")
   };
 
-//   const changeTab=(tabChange)=>{
-// setActiveTab(changeTab)
-//   }
-const changeTab = (tabChange) => {
-  setActiveTab(tabChange); // yeh correct hai
-};
+  //   const changeTab=(tabChange)=>{
+  // setActiveTab(changeTab)
+  //   }
+  const changeTab = (tabChange) => {
+    setActiveTab(tabChange); // yeh correct hai
+  };
 
   return (
     <div className="container py-5">
       <h1>Client</h1>
-      <ul className="nav nav-pills mb-3 bg-white shadow-lg" id="pills-tab" role="tablist">
+      <ul
+        className="nav nav-pills mb-3 bg-white shadow-lg"
+        id="pills-tab"
+        role="tablist"
+      >
         <li className="nav-item" role="presentation">
           <button
-            className={`nav-link custom-tab ${activeTab === "personal" ? "active-custom" : ""}`}
+            className={`nav-link custom-tab ${
+              activeTab === "personal" ? "active-custom" : ""
+            }`}
             onClick={() => handleTabChange("personal")}
           >
             <FaUser className="me-2" /> Personal Details
@@ -91,7 +95,9 @@ const changeTab = (tabChange) => {
         </li>
         <li className="nav-item" role="presentation">
           <button
-            className={`nav-link custom-tab ${activeTab === "family" ? "active-custom" : ""}`}
+            className={`nav-link custom-tab ${
+              activeTab === "family" ? "active-custom" : ""
+            }`}
             onClick={() => handleTabChange("family")}
           >
             <FaUsers className="me-2" /> Add Family Details
@@ -99,7 +105,9 @@ const changeTab = (tabChange) => {
         </li>
         <li className="nav-item" role="presentation">
           <button
-            className={`nav-link custom-tab ${activeTab === "financial" ? "active-custom" : ""}`}
+            className={`nav-link custom-tab ${
+              activeTab === "financial" ? "active-custom" : ""
+            }`}
             onClick={() => handleTabChange("financial")}
           >
             <FaRupeeSign className="me-2" /> Financial Details
@@ -107,7 +115,9 @@ const changeTab = (tabChange) => {
         </li>
         <li className="nav-item" role="presentation">
           <button
-            className={`nav-link custom-tab ${activeTab === "priorities" ? "active-custom" : ""}`}
+            className={`nav-link custom-tab ${
+              activeTab === "priorities" ? "active-custom" : ""
+            }`}
             onClick={() => handleTabChange("priorities")}
           >
             <FaBullseye className="me-2" /> Future's Priorities
@@ -115,7 +125,9 @@ const changeTab = (tabChange) => {
         </li>
         <li className="nav-item" role="presentation">
           <button
-            className={`nav-link custom-tab ${activeTab === "proposed" ? "active-custom" : ""}`}
+            className={`nav-link custom-tab ${
+              activeTab === "proposed" ? "active-custom" : ""
+            }`}
             onClick={() => handleTabChange("proposed")}
           >
             <FaBullseye className="me-2" /> Proposed Financial Plan
@@ -139,7 +151,7 @@ const changeTab = (tabChange) => {
             clientData={isEdit ? clientData : null}
             onClientCreated={handleClientCreated}
             familyDetail={familyDetail}
-             setFamilyDetail={setFamilyDetail}
+            setFamilyDetail={setFamilyDetail}
           />
         )}
         {activeTab === "financial" && (

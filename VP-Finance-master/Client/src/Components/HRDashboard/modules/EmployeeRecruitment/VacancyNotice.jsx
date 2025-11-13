@@ -52,7 +52,7 @@ function VacancyNotice() {
       <h1 className="mb-4">Vacancy Notice</h1>
 
       {vacancies.length === 0 ? (
-        <p>No vacancies found.</p>
+        <p>Loading...</p>
       ) : (
         <Table bordered hover responsive>
           <thead className="table-light">
