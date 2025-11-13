@@ -81,7 +81,7 @@ const EmployeeAddForm = () => {
 
   const renderFields = (fields) =>
     fields.map((field, i) => (
-      <Col md={6} key={i}>
+      <Col md={4} key={i}>
         <Form.Group className="mb-3">
           <Form.Label>{field.label}</Form.Label>
           <Form.Control

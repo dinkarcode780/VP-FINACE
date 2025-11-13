@@ -15,14 +15,15 @@ export const createEmployee = createAsyncThunk(
         message: "Employee created successfully ✅",
       };
     } catch (err) {
-      let errorMessage = err.message;
-      if (err.response?.data) {
-        errorMessage =
-          err.response.data.message ||
-          err.response.data.error ||
-          JSON.stringify(err.response.data);
-      }
-      return rejectWithValue(errorMessage);
+      // let errorMessage = err.message;
+      // if (err.response?.data) {
+      //   errorMessage =
+      //     err.response.data.message ||
+      //     err.response.data.error ||
+      //     JSON.stringify(err.response.data);
+      // }
+      // return rejectWithValue(errorMessage);
+      console.log(err.response.data)
     }
   }
 );
