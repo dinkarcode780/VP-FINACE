@@ -208,7 +208,7 @@ const HRDashboardHome = () => {
                   className={`hr-quick-action-btn ${action.colorClass}`}
                 >
                   <span className="me-3 fs-5">{action.icon}</span>
-                  <span className="flex-grow-1">{action.name}</span>
+                  <span className="grow">{action.name}</span>
                   <span>→</span>
                 </Link>
               ))}
@@ -236,14 +236,14 @@ const HRDashboardHome = () => {
                     recentCandidates.map((candidate) => (
                       <div key={candidate.id} className="hr-candidate-card mb-2">
                         <div className="d-flex align-items-center">
-                          <div className="hr-user-avatar rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0" style={{width: '40px', height: '40px', fontSize: '0.875rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'}}>
+                          <div className="hr-user-avatar rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 shrink-0" style={{width: '40px', height: '40px', fontSize: '0.875rem', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'}}>
                             {candidate.candidateName.charAt(0)}
                           </div>
-                          <div className="flex-grow-1 min-w-0">
+                          <div className="grow min-w-0">
                             <p className="fw-medium text-dark mb-0 text-truncate small">{candidate.candidateName}</p>
                             <p className="small text-muted mb-0 text-truncate">{candidate.designation}</p>
                           </div>
-                          <span className={`badge ${getStageColor(candidate.currentStage)} flex-shrink-0 ms-2`} style={{fontSize: '0.65rem'}}>
+                          <span className={`badge ${getStageColor(candidate.currentStage)} shrink-0 ms-2`} style={{fontSize: '0.65rem'}}>
                             {candidate.currentStage.split(' ')[0]}
                           </span>
                         </div>
@@ -276,14 +276,14 @@ const HRDashboardHome = () => {
                     upcomingInterviews.map((interview) => (
                       <div key={interview.id} className="hr-candidate-card mb-2">
                         <div className="d-flex align-items-center">
-                          <div className="hr-user-avatar rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 flex-shrink-0" style={{width: '40px', height: '40px', fontSize: '0.875rem', background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)'}}>
+                          <div className="hr-user-avatar rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3 shrink-0" style={{width: '40px', height: '40px', fontSize: '0.875rem', background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)'}}>
                             {interview.candidateName.charAt(0)}
                           </div>
-                          <div className="flex-grow-1 min-w-0">
+                          <div className="grow min-w-0">
                             <p className="fw-medium text-dark mb-0 text-truncate small">{interview.candidateName}</p>
                             <p className="small text-muted mb-0 text-truncate">{interview.designation}</p>
                           </div>
-                          <div className="text-end flex-shrink-0 ms-2">
+                          <div className="text-end shrink-0 ms-2">
                             <p className="small fw-medium text-dark mb-0">
                               {new Date(interview.interviewDate).toLocaleDateString('en-GB')}
                             </p>

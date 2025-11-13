@@ -114,14 +114,14 @@ const AppRoutes = () => {
       <Route path="/OE/login" element={<LoginOE />} />
       <Route path="/auth/login" element={<Login />} />
 
-      <Route 
-              path="/dashboard/*" 
-              element={
-                <ProtectedRoute>
-                  <HRDashboard />
-                </ProtectedRoute>
-              } 
-            />
+      <Route
+        path="/dashboard/*"
+        element={
+          <ProtectedRoute>
+            <HRDashboard />
+          </ProtectedRoute>
+        }
+      />
 
       {/* 📞 TELECALLER - Only Telecaller Routes */}
       <Route
